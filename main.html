@@ -1,59 +1,49 @@
-<!DOCTYPE html>
-
+<!doctype html>
+<html lang="en">
 <head>
-    <title>
-        Baseline
-    </title>
-
-    <script defer src="https://cdn.jsdelivr.net/npm/vue@2.6.12"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/remove-focus-outline@1.2.1/outline.min.js"></script>
-    <script src="functions.js"></script>
-    <script src="noChange/dg.js"></script>
-    <script src="noChange/eternity.js"></script>
-    <script src="noChange/format.js"></script>
-    <script src="save.js"></script>
-    <script src="game.js"></script>
-    <script defer src="noChange/v.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <title>INFINITE LAYERS — an incremental odyssey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-
-
-<html>
-
-
-
-    <link rel="stylesheet" href="style.css">
-
-
-    <div id="app">
-
-        <div class="game">
-
-            <h1 class="title">Baseline</h1>
-
-            <!--the main currency-->
-            <div class="panel">
-                <div class="panel-name">Points</div>
-                <div class="panel-value points" v-html="format(player.points)"></div>
-                <div class="panel-sub">
-                    <span v-html="'+' + format(funcs.pointsGain())"></span> per second
-                </div>
-            </div>
-
-            <!--the thing the button gives you-->
-            <div class="panel">
-                <div class="panel-name">Tetration Power</div>
-                <div class="panel-value tetration" v-html="format(player.tetrationPower, 0)"></div>
-                <div class="panel-sub">
-                    <span v-html="'points gain = 10^^' + format(funcs.tetrationHeight(), 3)"></span>
-                </div>
-            </div>
-
-            <button class="btn" @click="funcs.addTetrationPower()">+1 Tetration Power</button>
-
-        </div>
-
-        <!--How to use: You uhhhh put stuff here it's that simple-->
-        <!--All the formatting, and the saving stuff has been done-->
-        <!--You can't get anything wrong with this system-->
-    </div>
+<body>
+  <div class="app-shell" id="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Infinite Layers home"><span class="brand-mark">∞</span><span>INFINITE<br><b>LAYERS</b></span></a>
+      <div class="top-meta"><span class="save-status"><i></i> AUTOSAVE ON</span><button class="icon-btn" id="settings-toggle" title="Save settings" aria-label="Save settings">⚙</button></div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-copy"><div class="eyebrow"><span class="eyebrow-line"></span> THE ASCENSION ENGINE</div><h1>Every layer is<br><span>another beginning.</span></h1><p>Build your way through an endless stack of realities. Each layer unfolds more upgrades, buyables, milestones, and challenges than the last.</p></div>
+        <div class="layer-orb" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orb-core"><span id="orb-layer">01</span><small>LAYER</small></div><span class="orb-dot dot-a"></span><span class="orb-dot dot-b"></span></div>
+      </section>
+      <section class="resource-row">
+        <article class="resource-card primary-resource"><div class="resource-label"><span class="resource-icon">✧</span> ESSENCE</div><div class="resource-amount" id="essence">1</div><div class="resource-foot"><span class="live-dot"></span><span id="production">+0.00 log / sec</span><span class="resource-note">exponential growth</span></div></article>
+        <article class="resource-card"><div class="resource-label"><span class="resource-icon shard-icon">◆</span> LAYER SHARDS</div><div class="resource-amount secondary-amount" id="shards">0</div><div class="resource-foot"><span id="shard-effect">Permanent production bonus</span></div></article>
+        <article class="resource-card compact-card"><div class="resource-label">CURRENT LAYER</div><div class="resource-amount layer-amount" id="layer-number">1</div><div class="resource-foot"><span id="layer-next">Next: Layer 2</span></div></article>
+      </section>
+      <section class="progress-card">
+        <div class="progress-head"><div><div class="section-kicker">ASCENSION PROGRESS</div><div class="progress-title">Layer <span id="progress-layer">1</span> → Layer <span id="progress-next">2</span></div></div><div class="progress-value" id="progress-label">0%</div></div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div><span class="progress-glow"></span></div>
+        <div class="progress-foot"><span>Essence required <b id="goal-value">10¹²</b></span><span id="milestone-progress">0 / 1 milestones</span></div>
+        <button class="ascend-button" id="ascend-button" disabled><span class="ascend-icon">↑</span><span><b>ASCEND TO LAYER <span id="ascend-next">2</span></b><small id="ascend-description">Reach the required essence to break through</small></span><span class="ascend-reward" id="ascend-reward">+1 shard</span></button>
+      </section>
+      <nav class="tabs" aria-label="Layer systems">
+        <button class="tab active" data-tab="upgrades"><span>✦</span> Upgrades <em id="upgrade-count">0/1</em></button>
+        <button class="tab" data-tab="buyables"><span>◈</span> Buyables <em id="buyable-count">0/1</em></button>
+        <button class="tab" data-tab="milestones"><span>⌑</span> Milestones <em id="milestone-count">0/1</em></button>
+        <button class="tab" data-tab="challenges"><span>⊙</span> Challenges <em id="challenge-count">0/1</em></button>
+      </nav>
+      <section class="system-section"><div class="system-heading"><div><div class="section-kicker" id="system-kicker">LAYER 1 SYSTEM</div><h2 id="system-title">Upgrades <span class="heading-count">01</span></h2></div><div class="page-controls" id="page-controls"></div></div><p class="system-description" id="system-description"></p><div class="item-grid" id="item-grid"></div></section>
+      <footer><span>∞ THERE IS ALWAYS ANOTHER LAYER</span><span>YOUR PROGRESS IS SAVED AUTOMATICALLY</span></footer>
+    </main>
+    <div class="toast" id="toast" role="status"></div>
+    <div class="modal-backdrop" id="settings-modal" hidden><section class="settings-modal"><button class="modal-close" id="settings-close" aria-label="Close">×</button><div class="section-kicker">YOUR JOURNEY</div><h2>Save settings</h2><p>Progress is saved automatically in this browser. Export a backup or import one to move your save.</p><div class="settings-actions"><button class="secondary-button" id="export-save">Export save</button><button class="secondary-button" id="import-save">Import save</button><button class="danger-button" id="reset-save">Start over</button></div><textarea id="save-text" placeholder="Exported save data appears here. Paste a save here to import."></textarea><div class="settings-hint">Offline progress is credited when you return, up to 8 hours.</div></section></div>
+  </div>
+  <script src="game.js"></script>
+</body>
 </html>
